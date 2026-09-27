@@ -48,8 +48,7 @@ public class GoogleLocationService {
         }
         var result = response.results().get(0);
 
-        Location location = new Location();
-        location.setCoordinates(extractLocationPoint(longitude, latitude));
+        Location location = new Location(extractLocationPoint(longitude, latitude));
         location.setFormattedAddress(result.formattedAddress());
 
         for (var component : result.addressComponents()) {

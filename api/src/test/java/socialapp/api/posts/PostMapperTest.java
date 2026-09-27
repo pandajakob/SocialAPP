@@ -55,9 +55,7 @@ class PostMapperTest {
         testUser.setInterests(List.of());
         testUser.setSavedPosts(List.of());
 
-        testLocation = new Location();
-        testLocation.setId(UUID.randomUUID());
-        testLocation.setCoordinates(geometryFactory.createPoint(new Coordinate(12.5, 55.6)));
+        testLocation = new Location(geometryFactory.createPoint(new Coordinate(12.5, 55.6)));
         testLocation.setCountry("Denmark");
         testLocation.setCity("Copenhagen");
         testLocation.setFormattedAddress("Formatted Address");

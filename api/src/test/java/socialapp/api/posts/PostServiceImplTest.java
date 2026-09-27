@@ -3,6 +3,8 @@ package socialapp.api.posts;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.GeometryFactory;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -58,11 +60,13 @@ class PostServiceImplTest {
     @InjectMocks
     PostService postService;
 
+
     private User testUser;
     private Post testPost;
     private Location testLocation;
     private PostResponseDTO testPostResponseDTO;
     private Authentication testAuthentication;
+
 
     @BeforeEach
     void setUp() {
@@ -78,9 +82,7 @@ class PostServiceImplTest {
         testUser.setInterests(List.of());
         testUser.setSavedPosts(List.of());
 
-        testLocation = new Location();
-        testLocation.setId(UUID.randomUUID());
-
+        testLocation = new Location(new GeometryFactory().createPoint(new Coordinate(12.5, 55.6)));
         testPost = new Post();
         testPost.setId(UUID.randomUUID());
         testPost.setCreatedBy(testUser);

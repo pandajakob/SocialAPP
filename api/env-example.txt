@@ -26,4 +26,4 @@ export GOOGLE_MAPS_API_KEY=xxx
 export GOOGLE_MAPS_API_BASE_URL=https://geocode.googleapis.com
 
 # App
-DEV_MODE=true
+export DEV_MODE=true

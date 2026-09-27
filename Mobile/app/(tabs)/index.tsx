@@ -1,10 +1,10 @@
 import React from "react";
 import { View, Text, FlatList, TextInput, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import PostCard from '../../components/PostCard';
 import CategoryFilter from '@/components/CategoryFilter';
 import { usePost } from '@/context/PostContext';
 import LoadingView from '@/components/LoadingView';
+import PostCard from "../post/PostCard";
 
 
 export default function ExploreScreen() {

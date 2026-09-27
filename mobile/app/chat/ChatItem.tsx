@@ -1,7 +1,8 @@
 import React from "react";
 import { View, Text, Image, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Chat } from "../types/chat";
+import { Chat } from "@/types/chat";
+
 
 interface ChatItemProps {
   chat: Chat;

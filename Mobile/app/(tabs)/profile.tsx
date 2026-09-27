@@ -1,11 +1,10 @@
 import React from "react";
-import { Text, View, Image, TouchableOpacity, ScrollView, ActivityIndicator, FlatList, TextInput } from "react-native";
+import { Text, View, Image, TouchableOpacity, ScrollView} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import "../../global.css";
 import { useUser } from "@/context/UserContext";
 import { usePost } from "@/context/PostContext";
-import PostCard from "@/components/PostCard";
 import LoadingView from "@/components/LoadingView";
+import PostCard from "../post/PostCard";
 
 export default function ProfileScreen() {
   const { user, loading: userLoading } = useUser();

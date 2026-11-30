@@ -17,17 +17,11 @@ ADMIN_EMAIL=admin@admin.com
 ADMIN_PASSWORD=admin@admin.com
 
 # Security Config
-<<<<<<< Updated upstream
-export JWT_NAME=token
-export ALLOWED_ORIGINS=localhost:3000
-export TOKEN_VALIDITY_SECONDS=3600
-export JWT_SECRET_KEY=a-long-random-secret-value
-=======
+
 JWT_NAME=token
 ALLOWED_ORIGINS=localhost:3000
 TOKEN_VALIDITY_SECONDS=3600
 JWT_SECRET_KEY=ddVePSDDJSeCumHijKDaMSmsB9ZQWZT0ooGD5mnHO9T
->>>>>>> Stashed changes
 
 # google
 GOOGLE_MAPS_API_KEY=xxx

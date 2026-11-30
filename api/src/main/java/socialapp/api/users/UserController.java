@@ -21,4 +21,12 @@ public class UserController {
         return ResponseEntity.ok(user);
     }
 
+    @PostMapping("/profile-picture")
+    public ResponseEntity setProfilePictureKey(
+            @RequestParam("key") String profilePhotoKey,
+            Authentication authentication) {
+        userService.setProfilePhotoKey(authentication, profilePhotoKey);
+        return ResponseEntity.ok().build();
+    }
+
 }

@@ -36,9 +36,9 @@ public class GoogleLocationService {
                 .onStatus(
                         status -> status.isError(),
                         (req, res) -> {
-                            throw new GoogleApiCallException(
-                                    "Google Geocoding failed with status " + res.getStatusCode()
-                            );
+                           throw new GoogleApiCallException(
+                                   "Google Geocoding failed with status " + res.getStatusCode()
+                           );
                         }
                 )
                 .body(GoogleGeocodeResponse.class);
@@ -48,8 +48,7 @@ public class GoogleLocationService {
         }
         var result = response.results().get(0);
 
-        Location location = new Location();
-        location.setCoordinates(extractLocationPoint(longitude, latitude));
+        Location location = new Location(extractLocationPoint(longitude, latitude));
         location.setFormattedAddress(result.formattedAddress());
 
         for (var component : result.addressComponents()) {

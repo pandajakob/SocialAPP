@@ -2,11 +2,13 @@ package socialapp.api.users;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import socialapp.api.authentication.AuthService;
 import socialapp.api.users.DTO.StandardUserResponseDTO;
 import socialapp.api.shared.domain_primitives.Email;
 import socialapp.api.authentication.exceptions.NoSuchUserExistsException;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -15,16 +17,24 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final AuthService authService;
 
-    public UserService(UserRepository userRepository, UserMapper userMapper) {
+    public UserService(UserRepository userRepository, UserMapper userMapper, AuthService authService) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
+        this.authService = authService;
     }
 
     public List<StandardUserResponseDTO> getAllUsers() {
         return userRepository.findAll().stream()
                 .map(userMapper::toDTO)
                 .collect(Collectors.toList());
+    }
+
+    public void setProfilePhotoKey(Authentication authentication, String profilePhotoKey) {
+        User user = authService.getUserFromAuth(authentication);
+        user.setProfilePhotoKey(profilePhotoKey);
+        userRepository.save(user);
     }
 
     public StandardUserResponseDTO getUserById(UUID id) {
@@ -41,7 +51,7 @@ public class UserService {
 
     public StandardUserResponseDTO updateUser(UUID id, User updatedUser) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+                .orElseThrow(() -> new NoSuchUserExistsException("User not found with id: " + id));
 
         if (updatedUser.getFirstName() != null) {
             user.setFirstName(updatedUser.getFirstName());
@@ -62,8 +72,8 @@ public class UserService {
             }
             user.changePhoneNumber(updatedUser.getPhoneNumber());
         }
-        if (updatedUser.getProfilePhotoUrl() != null) {
-            user.setProfilePhotoUrl(updatedUser.getProfilePhotoUrl());
+        if (updatedUser.getProfilePhotoKey() != null) {
+            user.setProfilePhotoKey(updatedUser.getProfilePhotoKey());
         }
         if (updatedUser.getEmail() != null) {
             if (!user.getEmail().equals(updatedUser.getEmail()) &&
@@ -85,8 +95,8 @@ public class UserService {
     }
 
     public StandardUserResponseDTO getUserFromToken(Authentication authentication) {
-        Email email = new Email(authentication.getName());
-        return this.getUserByEmail(email);
+        User user = authService.getUserFromAuth(authentication);
+        return userMapper.toDTO(user);
     }
 
 

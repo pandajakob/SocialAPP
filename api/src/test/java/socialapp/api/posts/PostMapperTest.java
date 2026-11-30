@@ -55,9 +55,7 @@ class PostMapperTest {
         testUser.setInterests(List.of());
         testUser.setSavedPosts(List.of());
 
-        testLocation = new Location();
-        testLocation.setId(UUID.randomUUID());
-        testLocation.setCoordinates(geometryFactory.createPoint(new Coordinate(12.5, 55.6)));
+        testLocation = new Location(geometryFactory.createPoint(new Coordinate(12.5, 55.6)));
         testLocation.setCountry("Denmark");
         testLocation.setCity("Copenhagen");
         testLocation.setFormattedAddress("Formatted Address");
@@ -70,7 +68,7 @@ class PostMapperTest {
         testPost.setDescription("Test Description");
         testPost.setAgeFrom(18);
         testPost.setAgeTo(30);
-        testPost.setPhotoUrl("http://example.com/photo.jpg");
+        testPost.setPhotoKey("http://example.com/photo.jpg");
         testPost.setCategories(List.of(new Category("tech", "Tech", null, null)));
 
         testUserDTO = new StandardUserResponseDTO(
@@ -172,10 +170,10 @@ class PostMapperTest {
     }
 
     @Test
-    void toDTO_mapsPhotoUrlCorrectly() {
+    void toDTO_mapsPhotoKeyCorrectly() {
         PostResponseDTO dto = postMapper.toDTO(testPost);
 
-        assertEquals(testPost.getPhotoUrl(), dto.photoURL());
+        assertEquals(testPost.getPhotoKey(), dto.photoKey());
     }
 
     @Test
@@ -186,7 +184,7 @@ class PostMapperTest {
         secondPost.setDescription("Second Description");
         secondPost.setAgeFrom(20);
         secondPost.setAgeTo(40);
-        secondPost.setPhotoUrl("http://example.com/second.jpg");
+        secondPost.setPhotoKey("http://example.com/second.jpg");
         secondPost.setCategories(List.of());
 
         User secondUser = new User(

@@ -1,29 +1,30 @@
 # Database connection
-export POSTGRES_DB=devdb
-export POSTGRES_USER=jakob
-export POSTGRES_PASSWORD=jakob
-export DB_HOST_PORT=5432
-export DATABASE_URL=postgresql://localhost:5432/devdb
+POSTGRES_DB=devdb
+POSTGRES_USER=jakob
+POSTGRES_PASSWORD=jakob
+DB_HOST_PORT=5432
+DATABASE_URL=postgresql://localhost:5432/devdb
 
 # Seaweed details
-export STORAGE_ENDPOINT=localhost:8333
-export STORAGE_BUCKET_NAME=social-app
-export STORAGE_ACCESS_KEY=xxx
-export STORAGE_SECRET_KEY=xxx
+STORAGE_ENDPOINT=http://localhost:8333
+STORAGE_BUCKET_NAME=social-app
+STORAGE_ACCESS_KEY=xxx
+STORAGE_SECRET_KEY=xxx
+AWS_REGION=eu-west-1
 
 # Admin Details
-export ADMIN_EMAIL=admin@admin.com
-export ADMIN_PASSWORD=admin@admin.com
+ADMIN_EMAIL=admin@admin.com
+ADMIN_PASSWORD=admin@admin.com
 
 # Security Config
- export JWT_NAME=token
-export ALLOWED_ORIGINS=localhost:3000
-export TOKEN_VALIDITY_SECONDS=3600
-export JWT_SECRET_KEY=ddVePSDDJSeCumHijKDaMSmsB9ZQWZT0ooGD5mnHO9T
+JWT_NAME=token
+ALLOWED_ORIGINS=localhost:3000
+TOKEN_VALIDITY_SECONDS=3600
+JWT_SECRET_KEY=ddVePSDDJSeCumHijKDaMSmsB9ZQWZT0ooGD5mnHO9T
 
 # google
-export GOOGLE_MAPS_API_KEY=xxx
-export GOOGLE_MAPS_API_BASE_URL=https://geocode.googleapis.com
+GOOGLE_MAPS_API_KEY=xxx
+GOOGLE_MAPS_API_BASE_URL=https://geocode.googleapis.com
 
 # App
 export DEV_MODE=true

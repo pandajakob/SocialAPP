@@ -36,6 +36,10 @@ google:
 
 storage:
   endpoint: ${STORAGE_ENDPOINT}
-  bucket: ${STORAGE_BUCKET_NAME}
+  bucket-name: ${STORAGE_BUCKET_NAME}
   access-key: ${STORAGE_ACCESS_KEY}
   secret-key: ${STORAGE_SECRET_KEY}
+
+AWS:
+  REGION: eu-west-1
+

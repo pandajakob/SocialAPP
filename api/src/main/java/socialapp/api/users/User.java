@@ -41,8 +41,8 @@ public class User {
     @Column(name = "phone_number", nullable = false, unique = true)
     private String phoneNumber;
 
-    @Column(name = "profile_photo_url")
-    private String profilePhotoUrl;
+    @Column(name = "profile_photo_key")
+    private String profilePhotoKey;
 
     @Column(nullable = false, unique = true)
     private String email;
@@ -142,8 +142,8 @@ public class User {
         return new PhoneNumber(phoneNumber);
     }
 
-    public String getProfilePhotoUrl() {
-        return profilePhotoUrl;
+    public String getProfilePhotoKey() {
+        return profilePhotoKey;
     }
 
     public Role getRole() {
@@ -178,8 +178,8 @@ public class User {
         this.lastName = lastName;
     }
 
-    public void setProfilePhotoUrl(String profilePhotoUrl) {
-        this.profilePhotoUrl = profilePhotoUrl;
+    public void setProfilePhotoKey(String profilePhotoKey) {
+        this.profilePhotoKey = profilePhotoKey;
     }
 
     public void setSavedPosts(List<Post> savedPosts) {

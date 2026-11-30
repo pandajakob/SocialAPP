@@ -21,6 +21,17 @@ public class Location {
     private String postalCode;
     private String formattedAddress;
 
+    protected Location() {}
+    public Location(Point coordinates){
+        this.coordinates = coordinates;
+    };
+
+    public Location(Point coordinates, String country, String city) {
+        this.coordinates = coordinates;
+        this.country = country;
+        this.city = city;
+    };
+
     public void setCity(String city) {
         this.city = city;
     }
@@ -36,15 +47,7 @@ public class Location {
     public void setFormattedAddress(String formattedAddress) {
         this.formattedAddress = formattedAddress;
     }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public void setCoordinates(Point coordinates) {
-        this.coordinates = coordinates;
-    }
-
+    
     public void setPostalCode(String postalCode) {
         this.postalCode = postalCode;
     }

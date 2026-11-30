@@ -2,11 +2,11 @@ import React from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import ChatItem from "../../components/ChatItem";
 import LoadingView from "@/components/LoadingView";
 import { useChat } from "@/context/ChatContext";
+import ChatItem from "../chat/ChatItem";
 
-export default function ChatsScreen() {
+export default function Chats() {
   const router = useRouter();
   const { chats, loading } = useChat();
 

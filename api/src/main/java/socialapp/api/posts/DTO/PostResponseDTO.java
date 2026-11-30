@@ -19,4 +19,4 @@ public record PostResponseDTO(
         List<Category> categories,
         int ageFrom,
         int ageTo,
-        String photoURL) {}
+        String photoKey) {}

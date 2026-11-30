@@ -38,6 +38,6 @@ public class PostMapper {
                 post.getCategories(),
                 post.getAgeFrom(),
                 post.getAgeTo(),
-                post.getPhotoUrl());
+                post.getPhotoKey());
     }
 }

@@ -26,16 +26,15 @@ public class AdminInitializer implements CommandLineRunner {
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
     private final PostRepository postRepository;
-    private final LocationService locationService;
+
     private final PasswordEncoder passwordEncoder;
 
     private final SecurityProperties securityProperties;
     private final AppProperties appProperties;
 
-    public AdminInitializer(CategoryRepository categoryRepository, UserRepository userRepository, PostRepository postRepository, LocationService locationService, PasswordEncoder passwordEncoder, SecurityProperties securityProperties, AppProperties appProperties) {
+    public AdminInitializer(CategoryRepository categoryRepository, UserRepository userRepository, PostRepository postRepository, PasswordEncoder passwordEncoder, SecurityProperties securityProperties, AppProperties appProperties) {
         this.categoryRepository = categoryRepository;
         this.postRepository = postRepository;
-        this.locationService = locationService;
         this.passwordEncoder = passwordEncoder;
         this.securityProperties = securityProperties;
         this.userRepository = userRepository;
@@ -59,62 +58,6 @@ public class AdminInitializer implements CommandLineRunner {
             );
             user.promoteToAdmin();
             userRepository.save(user);
-        }
-
-        if (appProperties.isDevMode()) {
-            User admin = userRepository.findByEmail(email.getValue()).get();
-            if (postRepository.findAllByUserId(admin.getId()).isEmpty()) {
-                addPostsForUser(admin, 50);
-            }
-        }
-
-    }
-    private void addPostsForUser(User user, int amount) {
-        List<Category> categories = categoryRepository.findAll();
-
-        String[] titles = {
-                "Bowling Night",
-                "Padel Tennis",
-                "Dungeons and Dragons",
-                "Coffee Meetup",
-                "Running Group",
-                "Board Game Night",
-                "Football Match",
-                "Study Session",
-                "Movie Night",
-                "Dinner Meetup",
-                "Beach Volleyball",
-                "Gym Session",
-                "City Walk",
-                "Photography Walk",
-                "Coding Meetup"
-        };
-
-        for (int i = 0; i < amount; i++) {
-            Post post = new Post();
-
-            post.setTitle(titles[i % titles.length] + " #" + (i + 1));
-            post.setDescription("Come join us! This is test post #" + (i + 1));
-
-            post.setAgeFrom(18 + (i % 5));
-            post.setAgeTo(30 + (i % 20));
-
-            if (!categories.isEmpty()) {
-                int categoryIndex = i % categories.size();
-                post.setCategories(List.of(categories.get(categoryIndex)));
-            }
-
-            // Spread posts around Copenhagen
-            double latitude = 55.67594 + ((Math.random() - 0.5) * 0.15);
-            double longitude = 12.56553 + ((Math.random() - 0.5) * 0.20);
-
-            post.setLocation(
-                    locationService.createLocation(latitude, longitude)
-            );
-
-            post.setCreatedBy(user);
-
-            postRepository.save(post);
         }
     }
 }

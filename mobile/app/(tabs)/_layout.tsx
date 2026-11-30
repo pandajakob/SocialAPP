@@ -5,8 +5,9 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
-  const tint = Colors[colorScheme ?? "light"].tint;
-
+  
+  const tint = colorScheme === "dark" ? Colors.dark.tint : Colors.light.tint;
+  
   return (
     <NativeTabs tintColor={tint}>
       <NativeTabs.Trigger name="index">
@@ -24,7 +25,7 @@ export default function TabLayout() {
         <NativeTabs.Trigger.Icon sf="plus.circle.fill" md="add_circle" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="chatsScreen">
+      <NativeTabs.Trigger name="chats">
         <NativeTabs.Trigger.Label>Chats</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="bubble.left.and.bubble.right.fill" md="chat" />
       </NativeTabs.Trigger>

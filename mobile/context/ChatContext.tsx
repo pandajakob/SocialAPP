@@ -120,8 +120,10 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+ 
   useEffect(() => {
     let isMounted = true;
+ 
 
     const loadChats = async () => {
       if (!token) {

@@ -13,4 +13,4 @@ public record PostCreateDTO(
         List<Category> categories,
         int ageFrom,
         int ageTo,
-        String photoURL) {}
+        String photoKey) {}

@@ -54,7 +54,7 @@ public class Post {
 
     private int ageTo;
 
-    private String photoUrl;
+    private String photoKey;
 
     public void setCreatedBy(User createdBy) {
         this.createdBy = createdBy;
@@ -88,8 +88,8 @@ public class Post {
         this.description = description;
     }
 
-    public void setPhotoUrl(String photoUrl) {
-        this.photoUrl = photoUrl;
+    public void setPhotoKey(String photoKey) {
+        this.photoKey = photoKey;
     }
 
     public void setTitle(String title) {
@@ -122,8 +122,8 @@ public class Post {
 
     public Instant getUpdatedAt() { return updatedAt; }
 
-    public String getPhotoUrl() {
-        return photoUrl;
+    public String getPhotoKey() {
+        return photoKey;
     }
 
     public void setId(UUID id) {

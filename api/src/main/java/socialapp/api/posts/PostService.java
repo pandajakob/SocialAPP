@@ -43,7 +43,7 @@ public class PostService {
         post.setTitle(postCreateDTO.title());
         post.setAgeFrom(postCreateDTO.ageFrom());
         post.setAgeTo(postCreateDTO.ageTo());
-        post.setPhotoUrl(postCreateDTO.photoURL());
+        post.setPhotoKey(postCreateDTO.photoKey());
         post.setDescription(postCreateDTO.description());
         post.setLocation(locationService.createLocation(postCreateDTO.location().latitude(), postCreateDTO.location().longitude()));
         Post newPost = postRepository.save(post);

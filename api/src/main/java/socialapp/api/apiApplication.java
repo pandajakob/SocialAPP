@@ -2,6 +2,8 @@ package socialapp.api;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import socialapp.api.storage.StorageService;
+import software.amazon.awssdk.services.s3.S3Client;
 
 @SpringBootApplication
 public class apiApplication {

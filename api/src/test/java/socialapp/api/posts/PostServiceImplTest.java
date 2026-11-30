@@ -91,7 +91,7 @@ class PostServiceImplTest {
         testPost.setDescription("Test Description");
         testPost.setAgeFrom(18);
         testPost.setAgeTo(30);
-        testPost.setPhotoUrl("http://example.com/photo.jpg");
+        testPost.setPhotoKey("http://example.com/photo.jpg");
         testPost.setCategories(List.of(new Category("tech", "Tech", null, null)));
 
         testPostResponseDTO = new PostResponseDTO(
@@ -114,7 +114,7 @@ class PostServiceImplTest {
                 testPost.getCategories(),
                 testPost.getAgeFrom(),
                 testPost.getAgeTo(),
-                testPost.getPhotoUrl()
+                testPost.getPhotoKey()
         );
 
         testAuthentication = mock(Authentication.class);
@@ -184,7 +184,7 @@ class PostServiceImplTest {
             assertEquals("New Description", savedPost.getDescription());
             assertEquals(20, savedPost.getAgeFrom());
             assertEquals(40, savedPost.getAgeTo());
-            assertEquals("http://example.com/new-photo.jpg", savedPost.getPhotoUrl());
+            assertEquals("http://example.com/new-photo.jpg", savedPost.getPhotoKey());
             assertEquals(testUser, savedPost.getCreatedBy());
             assertEquals(testLocation, savedPost.getLocation());
             return savedPost;

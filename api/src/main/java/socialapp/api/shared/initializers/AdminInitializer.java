@@ -26,6 +26,7 @@ public class AdminInitializer implements CommandLineRunner {
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
     private final PostRepository postRepository;
+
     private final PasswordEncoder passwordEncoder;
 
     private final SecurityProperties securityProperties;

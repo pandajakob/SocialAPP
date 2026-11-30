@@ -27,6 +27,7 @@ public class CategoryService {
 
     public Category getCategoryByName(String name) {
         for (Category c : categoryMap.values()) {
+
             if (c.getName().equalsIgnoreCase(name)) {
                 return c;
             }
@@ -35,6 +36,7 @@ public class CategoryService {
     }
 
     public List<Category> getAllMainCategories() {
+
         return categoryMap.values().stream().filter(c-> c.getParentCategoryId() == null).toList();
     }
 
@@ -44,6 +46,7 @@ public class CategoryService {
             throw new NoSuchCategoryExistsException("Category with id "+id + " does not exist");
         }
         return cat;
+
     }
 
     public List<Category> getAllSubCategoriesByName(String name) {
